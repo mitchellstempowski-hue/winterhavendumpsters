@@ -112,6 +112,7 @@
 
 <p>Winter Haven Dumpsters is a coordination service: your request is reviewed for serviceability, matched to an independent Polk County hauling partner, and answered with a confirmed flat quote. Submitting the form does not book a truck or charge anything.</p>
 <form class="q" action="https://formspree.io/f/xnpvlrde" method="post" id="quote-form">
+<input type="hidden" name="_next" value="https://winterhavendumpsters.com/thanks.html">
 <fieldset class="full" id="step1"><legend>Step 1 — Your job and how to reach you</legend>
 <div><label for="f-service">Service needed<select id="f-service" name="service" required><option value="">Choose a service</option><option>Residential dumpster rental</option><option>Construction dumpster rental</option><option>Roofing dumpster rental</option><option>Cleanout dumpster rental</option><option>Not sure yet</option></select></label></div>
 <div><label for="f-size">Dumpster size<select id="f-size" name="dumpster_size"><option>Not sure yet</option><option>10 yard</option><option>20 yard</option><option>30 yard</option><option>40 yard</option></select></label></div>
@@ -148,5 +149,29 @@ var s2=document.getElementById("step2");if(s2){var b=document.createElement("but
 <p class="disc">WinterHavenDumpsters.com is a dumpster rental coordination service, not a hauling company. We do not own dumpsters or trucks. Rentals are fulfilled by independent local hauling companies in Polk County, and your final quote, rental agreement and invoice come from the hauling partner assigned to your job. Prices shown are typical market ranges for guidance only — your confirmed flat price is the one quoted before delivery. We do not publish customer reviews or ratings.</p>
 </div></footer>
 <a class="sticky-call" href="tel:+18633433360">Call (863) 343-3360</a>
+<script>
+(function(){
+var forms=document.querySelectorAll('form[action*="formspree.io"]');
+forms.forEach(function(f){
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var btn=f.querySelector('[type="submit"]');
+  if(btn){btn.disabled=true;btn.textContent='Sending\u2026';}
+  var done=function(){
+    var s=document.createElement('div');
+    s.setAttribute('role','status');
+    s.style.cssText='margin-top:16px;padding:16px 18px;border:2px solid #2e7d32;border-radius:10px;background:#eef7f2;color:#1c2430';
+    s.innerHTML='<strong>Thanks \u2014 your request is in.</strong><br>You\u2019ll hear back <strong>within 24 hours</strong> \u2014 that\u2019s the standard we hold every request to, weekends included.';
+    f.style.display='none';
+    f.parentNode.insertBefore(s,f.nextSibling);
+    s.scrollIntoView({behavior:'smooth',block:'center'});
+  };
+  fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+   .then(function(r){ if(r.ok){done();} else { f.submit(); } })
+   .catch(function(){ f.submit(); });
+ });
+});
+})();
+</script>
 </body>
 </html>
