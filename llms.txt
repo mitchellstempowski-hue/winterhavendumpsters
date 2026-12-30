@@ -24,3 +24,7 @@ Winter Haven Dumpsters coordinates delivery, pickup and disposal with independen
 - [Lake Wales, FL](https://winterhavendumpsters.com/service-areas/lake-wales.html)
 - [Bartow, FL](https://winterhavendumpsters.com/service-areas/bartow.html)
 - [Dundee, FL](https://winterhavendumpsters.com/service-areas/dundee.html)
+
+## Full content
+
+- [Full site content (llms-full.txt)](https://winterhavendumpsters.com/llms-full.txt): the complete text of every page on this site, for AI crawlers and search engines.
